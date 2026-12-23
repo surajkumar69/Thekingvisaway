@@ -68,14 +68,14 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-champagne/40 bg-white p-1.5">
+            <Link href="/" className="inline-flex items-center gap-4">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-champagne/50 bg-white p-1.5 shadow-[0_8px_28px_rgba(200,164,93,0.22)]">
                 <Image
                   src={SITE_META.logoPath}
                   alt="The King Visa Way Logo"
-                  width={48}
-                  height={32}
-                  className="h-auto w-10 object-contain"
+                  width={80}
+                  height={80}
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div>

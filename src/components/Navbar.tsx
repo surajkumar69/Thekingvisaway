@@ -111,20 +111,20 @@ export function Navbar() {
         </div>
 
         {/* Main Navigation Row */}
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[86px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Crest */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus-visible:rounded-lg"
+            className="group flex items-center gap-3.5 focus-visible:rounded-lg"
             aria-label="The King Visa Way — Home"
           >
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-champagne/40 bg-white p-1 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-champagne/50 bg-white p-1 shadow-[0_6px_22px_rgba(200,164,93,0.22)] transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16">
               <Image
                 src={SITE_META.logoPath}
                 alt="The King Visa Way Logo"
-                width={44}
-                height={30}
-                className="h-auto w-9 object-contain"
+                width={64}
+                height={64}
+                className="h-full w-full object-contain"
                 priority
               />
             </div>

@@ -45,13 +45,13 @@ export function Preloader() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center gap-5"
           >
-            <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-champagne/40 bg-white p-2 shadow-[0_0_50px_rgba(200,164,93,0.28)]">
+            <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-champagne/50 bg-white p-2 shadow-[0_0_60px_rgba(200,164,93,0.32)] sm:h-40 sm:w-40">
               <Image
                 src={SITE_META.logoPath}
                 alt=""
-                width={96}
-                height={64}
-                className="h-auto w-20 object-contain"
+                width={152}
+                height={152}
+                className="h-full w-full object-contain"
                 priority
               />
               <motion.span
