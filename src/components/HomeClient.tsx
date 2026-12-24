@@ -26,7 +26,6 @@ import {
   DESTINATIONS,
   EXTENDED_SERVICES,
   HERO_CONTENT,
-  KEY_COUNTERS,
   PROCESS_STEPS,
 } from "@/data/content";
 import { DISCLAIMERS, OFFICES } from "@/data/business";
@@ -274,73 +273,104 @@ export function HomeClient() {
       <VisaStatsTicker />
 
       {/* ============================================================
-          3. ABOUT US & OUR EXPERTISE (WITH REAL INSTAGRAM REEL)
+          3. ABOUT US & TWO-COLUMN INSTAGRAM REEL + NAVY EXPERTISE PANEL
       ============================================================ */}
       <section className="relative bg-white py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Authentic 9:16 Vertical Instagram Reel */}
+          {/* Original About Us Intro Preserved Cleanly */}
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <SectionHeader
+              align="center"
+              eyebrow="About Us · Welcome to The King Visa Way"
+              title="Honest, Transparent & Ethical Visa Guidance"
+              description={ABOUT_CONTENT.introShort}
+            />
+          </div>
+
+          {/* Two-Column Showcase: Left Instagram Reel (9:16) | Right Navy Expertise Panel */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* LEFT SIDE — Real Playable Instagram Reel (centered on mobile above expertise) */}
             <Reveal className="lg:col-span-5">
               <InstagramExpertiseReel />
             </Reveal>
 
-            {/* Copy */}
-            <div className="lg:col-span-7">
-              <SectionHeader
-                eyebrow="About Us · Welcome to The King Visa Way"
-                title="Honest, Transparent & Ethical Visa Guidance"
-                description={ABOUT_CONTENT.introShort}
-              />
+            {/* RIGHT SIDE — Premium Navy-Blue Our Expertise Panel */}
+            <Reveal delay={0.12} className="lg:col-span-7">
+              <div className="relative overflow-hidden rounded-3xl border-t-4 border-t-[#C59D4B] bg-gradient-to-br from-[#062551] via-[#08306B] to-[#0B3570] p-8 text-white shadow-[0_26px_65px_rgba(6,37,81,0.22)] sm:p-10 lg:p-12">
+                <div className="visa-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
+                <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#C59D4B]/12 blur-3xl" />
 
-              <Reveal delay={0.12} className="mt-7 rounded-2xl border border-slate-200 border-l-4 border-l-[#0B5ED7] bg-[#F8FAFC] p-6 shadow-sm">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B5ED7]">
-                  Our Expertise · {ABOUT_CONTENT.expertiseTagline}
-                </p>
-                <h3 className="mt-2 text-2xl font-extrabold text-[#062551] sm:text-3xl">
-                  {ABOUT_CONTENT.expertiseTitle}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                  {ABOUT_CONTENT.expertiseBody}
-                </p>
-              </Reveal>
+                <div className="relative">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F5DE98]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                    OUR EXPERTISE
+                  </p>
 
-              {/* Animated Counters Grid */}
-              <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {KEY_COUNTERS.map((stat, i) => (
-                  <div
-                    key={stat.label}
-                    className={`rounded-2xl border p-4 text-center shadow-sm ${
-                      i % 2 === 0
-                        ? "border-[#0B5ED7]/20 bg-[#EFF6FF]"
-                        : "border-slate-200 bg-white"
-                    }`}
-                  >
-                    <p className="text-3xl font-extrabold text-[#062551] sm:text-4xl">
-                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                    </p>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-[#0B5ED7]">
-                      {stat.label}
-                    </p>
+                  <h3 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
+                    {ABOUT_CONTENT.expertiseTitle}
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-relaxed text-sky-100/90 sm:text-base">
+                    {ABOUT_CONTENT.expertiseBody}
+                  </p>
+
+                  {/* Exact 4 Statistics Grid requested */}
+                  <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="group rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/70 hover:bg-white/[0.12]">
+                      <p className="text-3xl font-extrabold text-[#F5DE98] sm:text-4xl">
+                        <AnimatedCounter value={500} suffix="+" />
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
+                        Visa Consultations
+                      </p>
+                    </div>
+
+                    <div className="group rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/70 hover:bg-white/[0.12]">
+                      <p className="text-3xl font-extrabold text-white sm:text-4xl">
+                        <AnimatedCounter value={1000} suffix="+" />
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
+                        Profiles Assisted
+                      </p>
+                    </div>
+
+                    <div className="group rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/70 hover:bg-white/[0.12]">
+                      <p className="text-2xl font-extrabold uppercase tracking-[0.06em] text-[#7DD3FC] sm:text-3xl">
+                        Trusted
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
+                        Visa Guidance
+                      </p>
+                    </div>
+
+                    <div className="group rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/70 hover:bg-white/[0.12]">
+                      <p className="text-3xl font-extrabold text-[#F5DE98] sm:text-4xl">
+                        <AnimatedCounter value={8} suffix="+" />
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
+                        Years of Experience
+                      </p>
+                    </div>
                   </div>
-                ))}
-              </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#062551] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-md transition-colors hover:bg-[#0B5ED7]"
-                >
-                  Discover Our Story
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#0B5ED7] underline decoration-[#0B5ED7]/40 underline-offset-8 transition-colors hover:text-[#062551]"
-                >
-                  Visit Our 3 Offices
-                </Link>
+                  <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/15 pt-7">
+                    <Link
+                      href="/contact#consultation-form"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#C59D4B] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-[#062551] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#D4AF37]"
+                    >
+                      Book a Consultation
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href="/about"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-[#062551]"
+                    >
+                      Discover Our Story
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
