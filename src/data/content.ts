@@ -493,8 +493,24 @@ export interface AustraliaGrantCase {
  */
 export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
   {
-    id: "au-600-grant-case-1",
+    id: "au-600-grant-case-3",
     caseLabel: "Case 01",
+    applicantName: "Jivenjot KAUR",
+    country: "Australia",
+    visaCategory: "Visitor Visa",
+    subclass: "Subclass 600",
+    stream: "Tourist Stream",
+    status: "VISA GRANTED",
+    grantDate: "23 December 2026",
+    image: "/images/lifestyle/australia-outdoor.jpg",
+    documentImage: "/images/gallery/latest-au/jivenjot-kaur.jpg",
+    locationCaption: "Great Ocean Road, Victoria",
+    documentRedactedNotice:
+      "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
+  },
+  {
+    id: "au-600-grant-case-1",
+    caseLabel: "Case 02",
     applicantName: "Hardeep Singh MAND",
     country: "Australia",
     visaCategory: "Visitor Visa",
@@ -510,7 +526,7 @@ export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
   },
   {
     id: "au-600-grant-case-2",
-    caseLabel: "Case 02",
+    caseLabel: "Case 03",
     applicantName: "Gurleen KAUR",
     country: "Australia",
     visaCategory: "Visitor Visa",
@@ -521,22 +537,6 @@ export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
     image: "/images/lifestyle/australia-coast.jpg",
     documentImage: "/images/gallery/latest-au/gurleen-kaur.jpg",
     locationCaption: "Australian Coastline",
-    documentRedactedNotice:
-      "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
-  },
-  {
-    id: "au-600-grant-case-3",
-    caseLabel: "Case 03",
-    applicantName: "Jivenjot KAUR",
-    country: "Australia",
-    visaCategory: "Visitor Visa",
-    subclass: "Subclass 600",
-    stream: "Tourist Stream",
-    status: "VISA GRANTED",
-    grantDate: "23 December 2026",
-    image: "/images/lifestyle/australia-outdoor.jpg",
-    documentImage: "/images/gallery/latest-au/jivenjot-kaur.jpg",
-    locationCaption: "Great Ocean Road, Victoria",
     documentRedactedNotice:
       "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
   },

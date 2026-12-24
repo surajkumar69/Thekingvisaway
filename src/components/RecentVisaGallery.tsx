@@ -16,7 +16,11 @@ import {
   X,
 } from "lucide-react";
 import { RECENT_AUSTRALIA_GRANTS } from "@/data/content";
-import { REAL_AU_GRANT_LETTERS, REAL_VISA_STICKERS } from "@/data/gallery";
+import {
+  REAL_AU_GRANT_LETTERS,
+  REAL_EVISA_AND_NZ_GRANTS,
+  REAL_VISA_STICKERS,
+} from "@/data/gallery";
 import { DISCLAIMERS } from "@/data/business";
 import { SectionHeader } from "./MotionPrimitives";
 
@@ -54,6 +58,11 @@ interface LightboxSlide {
 
 const FEATURED_STICKERS = REAL_VISA_STICKERS.slice(0, 3);
 const THUMBNAIL_ITEMS: LightboxSlide[] = [
+  ...REAL_EVISA_AND_NZ_GRANTS.map((p) => ({
+    src: p.src,
+    title: p.title,
+    category: p.category,
+  })),
   ...REAL_VISA_STICKERS.slice(3).map((p) => ({
     src: p.src,
     title: p.title,
@@ -111,7 +120,7 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           align="center"
-          eyebrow="Recent Visa · Real Stamped Visas & Subclass 600 Grants"
+          eyebrow="Recent Visa · Stamped Visas, eVisas & Approval Letters"
           title="Recent Visa"
           description="Authentic, privacy-redacted visa photographs and grant letters from The King Visa Way. Click any photo to enlarge."
         />
@@ -152,7 +161,7 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
           <div className="mt-8 border-t border-slate-200/80 pt-7">
             <div className="mb-4 flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#062551]">
-                More Stamped Visas &amp; Subclass 600 Grant Letters ({THUMBNAIL_ITEMS.length})
+                More Stamped Visas, eVisas &amp; Approval Letters ({THUMBNAIL_ITEMS.length})
               </p>
               <div className="flex items-center gap-2">
                 <button
