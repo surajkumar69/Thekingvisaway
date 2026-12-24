@@ -50,89 +50,85 @@ export function Navbar() {
     { label: "Contact", href: "/contact" },
   ];
 
-  const isDarkHero = pathname === "/";
-
   return (
     <>
       <a
         href="#main-content"
-        className="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-md focus:bg-champagne focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-obsidian"
+        className="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-md focus:bg-[#0B5ED7] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
+      {/* Solid Full-White Navbar Header so the logo blends seamlessly with NO circle cutout */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 bg-white transition-all duration-300 ${
           scrolled
-            ? "bg-obsidian/92 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl"
-            : isDarkHero
-            ? "bg-gradient-to-b from-obsidian/85 via-obsidian/45 to-transparent"
-            : "bg-obsidian/95"
+            ? "shadow-[0_10px_30px_rgba(6,37,81,0.10)] border-b border-slate-200"
+            : "border-b border-slate-200/80"
         }`}
       >
-        {/* Top Utility Bar (collapses smoothly on scroll) */}
+        {/* Crisp Royal Navy Top Utility Bar (collapses smoothly on scroll) */}
         <div
-          className={`hidden border-b border-white/10 text-[11px] text-white/75 transition-all duration-300 lg:block ${
-            scrolled ? "h-0 overflow-hidden opacity-0 border-b-0" : "h-9 opacity-100"
+          className={`hidden bg-[#062551] text-[11px] text-sky-100/90 transition-all duration-300 lg:block ${
+            scrolled ? "h-0 overflow-hidden opacity-0" : "h-9 opacity-100"
           }`}
         >
-          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6">
+          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 lg:px-8">
             <div className="flex items-center gap-5">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3 w-3 text-champagne" />
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <Clock className="h-3.5 w-3.5 text-[#38BDF8]" />
                 {SITE_META.hours}
               </span>
+              <span className="h-3 w-px bg-white/20" />
               <a
                 href={OFFICES[1].emailHref}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-champagne-light"
+                className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
               >
-                <Mail className="h-3 w-3 text-champagne" />
+                <Mail className="h-3.5 w-3.5 text-[#38BDF8]" />
                 {OFFICES[1].email}
               </a>
             </div>
             <div className="flex items-center gap-5">
               <a
                 href={OFFICES[0].phoneHref}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-champagne-light"
+                className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
               >
-                <Phone className="h-3 w-3 text-champagne" />
-                CA: {OFFICES[0].phoneDisplay}
+                <Phone className="h-3.5 w-3.5 text-[#38BDF8]" />
+                Canada: {OFFICES[0].phoneDisplay}
               </a>
-              <span className="h-3 w-px bg-white/15" />
+              <span className="h-3 w-px bg-white/20" />
               <a
                 href={OFFICES[1].phoneHref}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-champagne-light"
+                className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
               >
-                <Phone className="h-3 w-3 text-champagne" />
-                IN: {OFFICES[1].phoneDisplay}
+                <Phone className="h-3.5 w-3.5 text-[#38BDF8]" />
+                India: {OFFICES[1].phoneDisplay}
               </a>
             </div>
           </div>
         </div>
 
-        {/* Main Navigation Row */}
-        <div className="mx-auto flex h-[86px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand Crest */}
+        {/* Main White Navigation Row */}
+        <div className="mx-auto flex h-[84px] max-w-7xl items-center justify-between bg-white px-4 sm:px-6 lg:px-8">
+          {/* Seamless Logo on White Background — NO Circle Border */}
           <Link
             href="/"
-            className="group flex items-center gap-3.5 focus-visible:rounded-lg"
+            className="group flex items-center gap-3 focus-visible:rounded-lg"
             aria-label="The King Visa Way — Home"
           >
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-champagne/50 bg-white p-1 shadow-[0_6px_22px_rgba(200,164,93,0.22)] transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16">
-              <Image
-                src={SITE_META.logoPath}
-                alt="The King Visa Way Logo"
-                width={64}
-                height={64}
-                className="h-full w-full object-contain"
-                priority
-              />
-            </div>
+            <Image
+              src={SITE_META.logoPath}
+              alt="The King Visa Way Logo"
+              width={72}
+              height={72}
+              className="h-14 w-14 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[66px] sm:w-[66px]"
+              priority
+            />
             <div className="flex flex-col leading-none">
-              <span className="font-serif text-lg font-semibold tracking-[0.14em] text-white sm:text-xl">
+              <span className="text-base font-extrabold tracking-[0.06em] text-[#062551] sm:text-xl">
                 THE KING VISA WAY
               </span>
-              <span className="mt-1 text-[10px] uppercase tracking-[0.26em] text-champagne-light/85">
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0B5ED7]">
                 Global Visa Consultancy
               </span>
             </div>
@@ -157,18 +153,18 @@ export function Navbar() {
                   >
                     <Link
                       href={item.href}
-                      className={`group relative inline-flex items-center gap-1 px-4 py-2.5 text-[13px] font-medium tracking-[0.04em] transition-colors ${
-                        active ? "text-champagne-light" : "text-white/85 hover:text-white"
+                      className={`group relative inline-flex items-center gap-1 px-4 py-2.5 text-[14px] font-semibold transition-colors ${
+                        active ? "text-[#0B5ED7]" : "text-[#062551] hover:text-[#0B5ED7]"
                       }`}
                     >
                       {item.label}
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                          openMenu === item.menu ? "rotate-180 text-champagne" : ""
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          openMenu === item.menu ? "rotate-180 text-[#0B5ED7]" : "text-slate-400"
                         }`}
                       />
                       <span
-                        className={`absolute inset-x-4 bottom-1 h-[1.5px] bg-champagne transition-transform duration-300 origin-left ${
+                        className={`absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-[#0B5ED7] transition-transform duration-200 origin-left ${
                           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         }`}
                       />
@@ -177,24 +173,25 @@ export function Navbar() {
                     <AnimatePresence>
                       {openMenu === item.menu && (
                         <motion.div
-                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute left-1/2 top-full w-[420px] -translate-x-1/2 pt-3"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute left-1/2 top-full w-[440px] -translate-x-1/2 pt-3"
                         >
-                          <div className="overflow-hidden rounded-2xl border border-champagne/25 bg-midnight/98 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                          {/* Clean Crisp White Corporate Dropdown */}
+                          <div className="overflow-hidden rounded-2xl border border-slate-200 border-t-4 border-t-[#0B5ED7] bg-white p-4 shadow-[0_24px_55px_rgba(6,37,81,0.16)]">
                             {item.menu === "destinations" ? (
                               <>
-                                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-                                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">
+                                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B5ED7]">
                                     Explore 8 Global Destinations
                                   </span>
                                   <Link
                                     href="/destinations"
-                                    className="inline-flex items-center gap-1 text-xs text-white/70 hover:text-champagne-light"
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#062551] hover:text-[#0B5ED7]"
                                   >
-                                    View all <ArrowUpRight className="h-3 w-3" />
+                                    View all <ArrowUpRight className="h-3.5 w-3.5" />
                                   </Link>
                                 </div>
                                 <div className="grid grid-cols-2 gap-1.5">
@@ -202,25 +199,25 @@ export function Navbar() {
                                     <Link
                                       key={d.id}
                                       href={`/destinations#${d.id}`}
-                                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-white/85 transition-colors hover:bg-white/8 hover:text-champagne-light"
+                                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-[#062551] transition-colors hover:bg-[#EFF6FF] hover:text-[#0B5ED7]"
                                     >
                                       <span>{d.name.replace(" (Europe)", "").replace(" (UAE)", "")}</span>
-                                      <span className="text-[10px] font-medium uppercase tracking-wider text-white/40">
+                                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                                         {d.flag}
                                       </span>
                                     </Link>
                                   ))}
                                 </div>
-                                <div className="mt-3 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5 text-xs">
+                                <div className="mt-3 flex items-center justify-between rounded-xl bg-[#F4F7FB] px-3.5 py-2.5 text-xs font-semibold">
                                   <Link
                                     href="/destinations#schengen-directory"
-                                    className="text-champagne-light hover:underline"
+                                    className="text-[#0B5ED7] hover:underline"
                                   >
                                     Schengen 29 Countries Directory →
                                   </Link>
                                   <Link
                                     href="/success-stories"
-                                    className="text-white/70 hover:text-white"
+                                    className="text-[#062551] hover:text-[#0B5ED7]"
                                   >
                                     Success Gallery
                                   </Link>
@@ -228,15 +225,15 @@ export function Navbar() {
                               </>
                             ) : (
                               <>
-                                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-                                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">
-                                    Visa & Advisory Services
+                                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B5ED7]">
+                                    Visa &amp; Advisory Services
                                   </span>
                                   <Link
                                     href="/services"
-                                    className="inline-flex items-center gap-1 text-xs text-white/70 hover:text-champagne-light"
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#062551] hover:text-[#0B5ED7]"
                                   >
-                                    Overview <ArrowUpRight className="h-3 w-3" />
+                                    Overview <ArrowUpRight className="h-3.5 w-3.5" />
                                   </Link>
                                 </div>
                                 <div className="space-y-1">
@@ -244,26 +241,26 @@ export function Navbar() {
                                     <Link
                                       key={s.id}
                                       href={`/services#${s.id}`}
-                                      className="block rounded-lg px-3 py-2 transition-colors hover:bg-white/8"
+                                      className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#EFF6FF]"
                                     >
-                                      <span className="block text-sm font-medium text-white">
+                                      <span className="block text-sm font-bold text-[#062551]">
                                         {s.homepageLabel}
                                       </span>
-                                      <span className="block text-xs text-white/55 line-clamp-1">
+                                      <span className="mt-0.5 block text-xs text-slate-600 line-clamp-1">
                                         {s.description}
                                       </span>
                                     </Link>
                                   ))}
                                 </div>
-                                <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs text-white/70">
-                                  <Link href="/faq" className="hover:text-champagne-light">
+                                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-[#062551]">
+                                  <Link href="/faq" className="hover:text-[#0B5ED7]">
                                     FAQ
                                   </Link>
-                                  <Link href="/reviews" className="hover:text-champagne-light">
+                                  <Link href="/reviews" className="hover:text-[#0B5ED7]">
                                     23 Client Reviews
                                   </Link>
-                                  <Link href="/success-stories" className="hover:text-champagne-light">
-                                    Visa Gallery
+                                  <Link href="/success-stories" className="hover:text-[#0B5ED7]">
+                                    Visa Grants Gallery
                                   </Link>
                                 </div>
                               </>
@@ -280,13 +277,13 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`group relative px-4 py-2.5 text-[13px] font-medium tracking-[0.04em] transition-colors ${
-                    active ? "text-champagne-light" : "text-white/85 hover:text-white"
+                  className={`group relative px-4 py-2.5 text-[14px] font-semibold transition-colors ${
+                    active ? "text-[#0B5ED7]" : "text-[#062551] hover:text-[#0B5ED7]"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute inset-x-4 bottom-1 h-[1.5px] bg-champagne transition-transform duration-300 origin-left ${
+                    className={`absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-[#0B5ED7] transition-transform duration-200 origin-left ${
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
                   />
@@ -296,10 +293,10 @@ export function Navbar() {
 
             <Link
               href="/contact#consultation-form"
-              className="ml-4 inline-flex items-center gap-2 rounded-full border border-champagne/70 bg-gradient-to-r from-champagne to-champagne-light px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-obsidian shadow-[0_6px_24px_rgba(200,164,93,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(200,164,93,0.45)]"
+              className="ml-4 inline-flex items-center gap-2 rounded-lg bg-[#0B5ED7] px-5 py-2.5 text-[13px] font-bold tracking-[0.04em] text-white shadow-[0_8px_22px_rgba(11,94,215,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0948A8]"
             >
               Free Consultation
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </nav>
 
@@ -310,32 +307,32 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors hover:border-champagne hover:text-champagne-light lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#062551] transition-colors hover:border-[#0B5ED7] hover:bg-[#EFF6FF] hover:text-[#0B5ED7] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Scroll Progress Hairline */}
+        {/* Crisp Royal Blue + Subtle Gold Scroll Progress Line */}
         <motion.div
           style={{ scaleX }}
-          className="h-[2px] origin-left bg-gradient-to-r from-champagne-dark via-champagne to-champagne-light"
+          className="h-[3px] origin-left bg-gradient-to-r from-[#062551] via-[#C59D4B] to-[#0B5ED7]"
           aria-hidden="true"
         />
       </header>
 
-      {/* Mobile Fullscreen Animated Drawer */}
+      {/* Mobile Fullscreen Clean White Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav-drawer"
-            initial={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-obsidian px-6 pb-8 pt-28 text-white lg:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-white px-6 pb-8 pt-28 text-[#062551] lg:hidden"
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+            <nav aria-label="Mobile navigation" className="flex flex-col">
               {[
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
@@ -348,18 +345,18 @@ export function Navbar() {
               ].map((link, idx) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * idx, duration: 0.35 }}
+                  transition={{ delay: 0.04 * idx, duration: 0.25 }}
                 >
                   <Link
                     href={link.href}
-                    className={`flex items-center justify-between border-b border-white/10 py-3.5 font-serif text-3xl tracking-wide transition-colors ${
-                      pathname === link.href ? "text-champagne-light" : "text-white/90 hover:text-champagne-light"
+                    className={`flex items-center justify-between border-b border-slate-100 py-4 text-xl font-bold transition-colors ${
+                      pathname === link.href ? "text-[#0B5ED7]" : "text-[#062551] hover:text-[#0B5ED7]"
                     }`}
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="h-5 w-5 text-champagne/70" />
+                    <ArrowUpRight className="h-5 w-5 text-[#0B5ED7]" />
                   </Link>
                 </motion.div>
               ))}
@@ -368,20 +365,20 @@ export function Navbar() {
             <div className="mt-8 space-y-4">
               <Link
                 href="/contact#consultation-form"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-champagne to-champagne-light px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-obsidian"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5ED7] px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white shadow-lg"
               >
                 Free Consultation
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <div className="grid grid-cols-1 gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs text-white/80">
-                <a href={OFFICES[0].phoneHref} className="flex items-center gap-2 hover:text-champagne-light">
-                  <Phone className="h-3.5 w-3.5 text-champagne" /> Canada HQ: {OFFICES[0].phoneDisplay}
+              <div className="grid grid-cols-1 gap-2 rounded-2xl border border-slate-200 bg-[#F4F7FB] p-4 text-xs font-medium text-[#062551]">
+                <a href={OFFICES[0].phoneHref} className="flex items-center gap-2 hover:text-[#0B5ED7]">
+                  <Phone className="h-3.5 w-3.5 text-[#0B5ED7]" /> Canada HQ: {OFFICES[0].phoneDisplay}
                 </a>
-                <a href={OFFICES[1].phoneHref} className="flex items-center gap-2 hover:text-champagne-light">
-                  <Phone className="h-3.5 w-3.5 text-champagne" /> India Offices: {OFFICES[1].phoneDisplay}
+                <a href={OFFICES[1].phoneHref} className="flex items-center gap-2 hover:text-[#0B5ED7]">
+                  <Phone className="h-3.5 w-3.5 text-[#0B5ED7]" /> India Offices: {OFFICES[1].phoneDisplay}
                 </a>
-                <span className="flex items-center gap-2 text-white/60">
-                  <Clock className="h-3.5 w-3.5 text-champagne" /> {SITE_META.hours}
+                <span className="flex items-center gap-2 text-slate-600">
+                  <Clock className="h-3.5 w-3.5 text-[#0B5ED7]" /> {SITE_META.hours}
                 </span>
               </div>
             </div>

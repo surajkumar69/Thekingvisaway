@@ -63,19 +63,19 @@ export default function ServicesPage() {
               <Reveal key={service.id} delay={idx * 0.04}>
                 <article
                   id={service.id}
-                  className="scroll-mt-28 rounded-3xl border border-obsidian/10 bg-white p-7 shadow-[0_14px_40px_rgba(7,12,24,0.05)] sm:p-9"
+                  className="scroll-mt-32 rounded-2xl border border-slate-200 border-t-4 border-t-[#0B5ED7] bg-white p-7 shadow-[0_12px_34px_rgba(6,37,81,0.06)] transition-shadow hover:shadow-[0_18px_46px_rgba(6,37,81,0.1)] sm:p-9"
                 >
                   <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-8">
                       <div className="flex items-center gap-4">
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-obsidian text-champagne-light">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0B5ED7]">
                           <IconFor name={service.icon} />
                         </div>
                         <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-dark">
+                          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0B5ED7]">
                             {service.homepageLabel}
                           </p>
-                          <h2 className="font-serif text-3xl font-medium text-obsidian">
+                          <h2 className="text-2xl font-extrabold text-[#062551] sm:text-3xl">
                             {service.title}
                           </h2>
                         </div>
@@ -110,7 +110,7 @@ export default function ServicesPage() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-obsidian px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-champagne-light transition-colors hover:bg-sapphire"
+                        className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B5ED7] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#0948A8]"
                       >
                         Enquire About {service.title}
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -131,10 +131,9 @@ export default function ServicesPage() {
       </section>
 
       {/* Extended Categories */}
-      <section className="bg-obsidian py-24 text-white sm:py-28">
+      <section className="border-y border-slate-200 bg-[#F8FAFC] py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            theme="dark"
             eyebrow="Additional Visa Services"
             title="Expanded Advisory & Documentation Support"
             description="Complementary support categories designed for travelers, professionals, and short-term international participants."
@@ -145,22 +144,22 @@ export default function ServicesPage() {
               <div
                 key={service.id}
                 id={service.id}
-                className="flex flex-col rounded-3xl border border-white/12 bg-midnight p-8"
+                className="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-[#C59D4B] bg-white p-8 shadow-[0_10px_28px_rgba(6,37,81,0.06)] transition-all hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(6,37,81,0.1)]"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-champagne/35 bg-champagne/15 text-champagne-light">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FDF8EC] text-[#C59D4B]">
                   <IconFor name={service.icon} />
                 </div>
-                <h3 className="mt-5 font-serif text-2xl font-medium text-white">
+                <h3 className="mt-5 text-2xl font-extrabold text-[#062551]">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
                   {service.description}
                 </p>
-                <p className="mt-2.5 text-xs leading-relaxed text-white/55">
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
                   {service.extendedDescription}
                 </p>
                 {service.disclaimer && (
-                  <p className="mt-3 text-xs font-medium text-champagne-light">
+                  <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
                     {service.disclaimer}
                   </p>
                 )}

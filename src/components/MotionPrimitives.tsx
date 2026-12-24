@@ -147,25 +147,26 @@ export function SectionHeader({
   return (
     <Reveal className={`${isCenter ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
       <div
-        className={`inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] ${
-          isDark ? "text-champagne-light" : "text-champagne-dark"
+        className={`inline-flex items-center gap-2.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] ${
+          isDark
+            ? "border border-white/20 bg-white/10 text-sky-100"
+            : "border border-[#0B5ED7]/20 bg-[#EFF6FF] text-[#0B5ED7]"
         } ${isCenter ? "justify-center" : ""}`}
       >
-        <span className="h-px w-8 bg-champagne" />
+        <span className={`h-1.5 w-1.5 rounded-full ${isDark ? "bg-[#38BDF8]" : "bg-[#0B5ED7]"}`} />
         <span>{eyebrow}</span>
-        {isCenter && <span className="h-px w-8 bg-champagne" />}
       </div>
       <h2
-        className={`mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem] ${
-          isDark ? "text-white" : "text-obsidian"
+        className={`mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.85rem] ${
+          isDark ? "text-white" : "text-[#062551]"
         }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-[17px] ${
-            isDark ? "text-white/70" : "text-slate-muted"
+          className={`mt-3.5 text-base leading-relaxed sm:text-[16.5px] ${
+            isDark ? "text-sky-100/80" : "text-slate-600"
           }`}
         >
           {description}

@@ -97,7 +97,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-ivory text-ink font-sans antialiased selection:bg-champagne/30 selection:text-obsidian">
+      <body className="min-h-screen bg-white text-ink font-sans antialiased selection:bg-[#0B5ED7]/15 selection:text-[#062551]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

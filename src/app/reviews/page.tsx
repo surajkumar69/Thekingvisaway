@@ -31,12 +31,12 @@ export default function ReviewsPage() {
                 <article className="flex h-full flex-col justify-between rounded-3xl border border-obsidian/10 bg-white p-7 shadow-[0_12px_36px_rgba(7,12,24,0.05)]">
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-0.5 text-champagne" aria-hidden="true">
+                      <div className="flex items-center gap-0.5 text-amber-400" aria-hidden="true">
                         {Array.from({ length: 5 }).map((_, s) => (
-                          <Star key={s} className="h-4 w-4 fill-champagne" />
+                          <Star key={s} className="h-4 w-4 fill-amber-400" />
                         ))}
                       </div>
-                      <Quote className="h-6 w-6 text-champagne/35" />
+                      <Quote className="h-6 w-6 text-[#0B5ED7]/25" />
                     </div>
                     <p className="mt-5 text-[15px] leading-relaxed text-ink/85">
                       “{item.quote}”

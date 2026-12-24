@@ -20,36 +20,34 @@ export function PageHero({
   ctaHref?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-obsidian pb-20 pt-36 text-white sm:pb-24 sm:pt-44">
-      {/* Cinematic gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(22,48,94,0.65),transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(200,164,93,0.12),transparent_55%)]" />
-      <div className="grain-overlay pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#062551] via-[#0A3A7E] to-[#0B5ED7] pb-20 pt-36 text-white sm:pb-24 sm:pt-44">
+      <div className="visa-grid-pattern pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#38A1F3]/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#38A1F3] via-white/70 to-[#0B5ED7]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-white/55">
-          <Link href="/" className="transition-colors hover:text-champagne-light">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-sky-100/80">
+          <Link href="/" className="transition-colors hover:text-white">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-champagne/60" />
-          <span className="text-champagne-light">{breadcrumb}</span>
+          <ChevronRight className="h-3.5 w-3.5 text-sky-300" />
+          <span className="text-white">{breadcrumb}</span>
         </nav>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne-light">
-            <span className="h-px w-8 bg-champagne" />
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-sky-100 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
             {eyebrow}
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-sky-100/90 sm:text-lg">
             {description}
           </p>
 
@@ -57,10 +55,10 @@ export function PageHero({
             <div className="mt-8">
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-champagne to-champagne-light px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian shadow-[0_10px_28px_rgba(200,164,93,0.3)] transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-[#062551] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-50"
               >
                 {ctaLabel}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-[#0B5ED7]" />
               </Link>
             </div>
           )}

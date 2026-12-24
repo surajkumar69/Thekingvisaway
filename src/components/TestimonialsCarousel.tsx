@@ -44,7 +44,7 @@ export function TestimonialsCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Client testimonials"
-      className="relative overflow-hidden bg-ivory py-24 sm:py-28"
+      className="relative overflow-hidden bg-white py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
@@ -82,7 +82,7 @@ export function TestimonialsCarousel() {
             </button>
             <Link
               href="/reviews"
-              className="ml-1 inline-flex h-11 items-center gap-1.5 rounded-full bg-obsidian px-5 text-xs font-semibold uppercase tracking-[0.14em] text-champagne-light transition-colors hover:bg-sapphire"
+              className="ml-1 inline-flex h-11 items-center gap-1.5 rounded-lg bg-[#062551] px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0B5ED7]"
             >
               All 23 Reviews
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,12 +118,12 @@ export function TestimonialsCarousel() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-champagne" aria-hidden="true">
+                    <div className="flex items-center gap-0.5 text-amber-400" aria-hidden="true">
                       {Array.from({ length: 5 }).map((_, s) => (
-                        <Star key={s} className="h-4 w-4 fill-champagne" />
+                        <Star key={s} className="h-4 w-4 fill-amber-400" />
                       ))}
                     </div>
-                    <Quote className="h-7 w-7 text-champagne/30" />
+                    <Quote className="h-7 w-7 text-[#0B5ED7]/20" />
                   </div>
 
                   <p className="mt-5 text-[15px] leading-relaxed text-ink/85">

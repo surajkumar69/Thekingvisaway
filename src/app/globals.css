@@ -1,40 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-obsidian: #070C18;
-  --color-midnight: #0E1628;
-  --color-sapphire: #16305E;
-  --color-champagne: #C8A45D;
-  --color-champagne-light: #E6CB90;
-  --color-champagne-dark: #9B7B3C;
-  --color-ivory: #F7F4EE;
-  --color-sand: #ECE6DA;
-  --color-ink: #111827;
-  --color-slate-muted: #5B6476;
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  /* BRAND PALETTE — Derived directly from THE KING VISA WAY logo */
+  --color-obsidian: #062551;        /* Deep Corporate Navy (headings, footer, hero base) */
+  --color-midnight: #0B3570;        /* Royal Navy Surface */
+  --color-sapphire: #0B5ED7;        /* Brand Royal Blue (primary buttons, badges, accents) */
+  --color-champagne: #0B5ED7;       /* Brand Royal Blue accent */
+  --color-champagne-light: #38A1F3; /* Crisp Logo Sky Blue */
+  --color-champagne-dark: #0948A8;  /* Deep Royal Blue for high-contrast text/labels */
+  --color-ivory: #F4F7FB;           /* Cool Crisp Ice-White background */
+  --color-sand: #E8EFF8;            /* Soft Sky-Tint alternate band */
+  --color-ink: #0F1E36;             /* Deep Navy Slate body text */
+  --color-slate-muted: #4A5B73;     /* Clean Corporate Muted Slate */
+  --font-serif: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --bg-dark: #070C18;
-  --bg-dark-elevated: #0E1628;
-  --bg-ivory: #F7F4EE;
-  --gold: #C8A45D;
-  --gold-light: #E6CB90;
-  --sapphire: #16305E;
-  --ink: #0F172A;
+  --bg-dark: #062551;
+  --bg-dark-elevated: #0B3570;
+  --bg-ivory: #F4F7FB;
+  --brand-blue: #0B5ED7;
+  --brand-sky: #38A1F3;
+  --brand-navy: #062551;
+  --ink: #0F1E36;
 }
 
 html {
-  background-color: #070C18;
-  color: #0F172A;
+  background-color: #FFFFFF;
+  color: #0F1E36;
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 
 body {
-  background-color: #F7F4EE;
+  background-color: #FFFFFF;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -42,7 +43,7 @@ body {
 
 /* Focus visibility — WCAG compliant */
 :focus-visible {
-  outline: 2px solid #C8A45D;
+  outline: 2px solid #0B5ED7;
   outline-offset: 3px;
 }
 
@@ -58,19 +59,29 @@ body {
   white-space: nowrap;
 }
 
-/* Subtle noise grain overlay for editorial richness */
+/* Subtle corporate blueprint grid pattern for immigration banners */
+.visa-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
 .grain-overlay::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Animated gradient gold text */
+/* Crisp royal-blue gradient accent text */
 .text-gold-gradient {
-  background: linear-gradient(110deg, #E8CFA0 0%, #C8A45D 45%, #F2DFB6 70%, #B48E44 100%);
+  background: linear-gradient(110deg, #FFFFFF 0%, #7DD3FC 45%, #38BDF8 70%, #E0F2FE 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -79,11 +90,11 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .text-gold-gradient {
-    animation: gold-shimmer 7s linear infinite;
+    animation: sky-shimmer 8s linear infinite;
   }
 }
 
-@keyframes gold-shimmer {
+@keyframes sky-shimmer {
   0% { background-position: 0% center; }
   100% { background-position: 200% center; }
 }
@@ -112,7 +123,7 @@ body {
 /* Slow ambient hero zoom */
 @keyframes hero-kenburns {
   0% { transform: scale(1.0) translate3d(0, 0, 0); }
-  100% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+  100% { transform: scale(1.06) translate3d(-0.8%, -0.8%, 0); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -121,29 +132,10 @@ body {
   }
 }
 
-/* Rotating subtle border sheen for luxury service cards */
+/* Crisp corporate card border highlight */
 .card-luxury-border {
   position: relative;
   overflow: hidden;
-}
-
-.card-luxury-border::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(200, 164, 93, 0.55), transparent 40%, transparent 60%, rgba(200, 164, 93, 0.35));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.45;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.card-luxury-border:hover::after {
-  opacity: 1;
 }
 
 /* Accessible animated native <details> accordion (Modern Web Guidance) */

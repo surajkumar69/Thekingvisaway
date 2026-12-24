@@ -4,6 +4,7 @@ import { CheckCircle2, Globe2, ShieldAlert } from "lucide-react";
 import { ANONYMIZED_SUCCESS_STORIES, MONTHLY_VISA_STATS } from "@/data/content";
 import { DISCLAIMERS } from "@/data/business";
 import { PageHero } from "@/components/PageHero";
+import { RecentAustraliaGrants } from "@/components/RecentAustraliaGrants";
 import { YouTubeSection } from "@/components/YouTubeSection";
 import { SectionHeader } from "@/components/MotionPrimitives";
 
@@ -26,10 +27,9 @@ export default function SuccessStoriesPage() {
       />
 
       {/* Monthly Statistics Grid */}
-      <section className="bg-obsidian py-20 text-white">
+      <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            theme="dark"
             eyebrow="Reported Visa Milestones"
             title="Monthly Visa-Stamped Highlights"
             description="Complete historical snapshot migrated from the live website ticker."
@@ -39,24 +39,37 @@ export default function SuccessStoriesPage() {
             {MONTHLY_VISA_STATS.map((stat) => (
               <div
                 key={stat.period}
-                className={`rounded-2xl border p-5 ${
+                className={`rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md ${
                   stat.highlight
-                    ? "border-champagne bg-gradient-to-br from-champagne/25 to-midnight"
-                    : "border-white/12 bg-midnight"
+                    ? "border-[#C59D4B] bg-gradient-to-br from-[#062551] to-[#0B3570] text-white"
+                    : "border-slate-200 border-t-4 border-t-[#0B5ED7] bg-white text-[#062551]"
                 }`}
               >
-                <p className="font-serif text-3xl font-semibold text-champagne-light sm:text-4xl">
+                <p
+                  className={`text-3xl font-extrabold sm:text-4xl ${
+                    stat.highlight ? "text-[#F5DE98]" : "text-[#062551]"
+                  }`}
+                >
                   {stat.count.toLocaleString()}
                 </p>
-                <p className="mt-1.5 text-xs leading-snug text-white/75">{stat.label}</p>
+                <p
+                  className={`mt-1.5 text-xs leading-snug font-medium ${
+                    stat.highlight ? "text-sky-100" : "text-slate-600"
+                  }`}
+                >
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Anonymized Gallery */}
-      <section className="bg-ivory py-24 sm:py-28">
+      {/* 3 New Recent Australia Visitor Visa (Subclass 600) Grants */}
+      <RecentAustraliaGrants showViewMore={false} theme="light" />
+
+      {/* Anonymized Gallery (All Existing Cases Preserved) */}
+      <section className="bg-sand/55 py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Privacy-First Presentation"

@@ -375,12 +375,6 @@ export const AUSTRALIA_LIFESTYLE = [
     image: "/images/lifestyle/australia-coast.jpg",
   },
   {
-    title: "Café Culture",
-    description:
-      "Discover Melbourne's iconic laneways, artisan espresso roasters, and vibrant neighborhood brunch culture.",
-    image: "/images/lifestyle/australia-cafe.jpg",
-  },
-  {
     title: "Outdoor Lifestyle",
     description:
       "From the Great Ocean Road and surf beaches to national parks, outdoor living is woven into every season.",
@@ -473,6 +467,64 @@ export interface SuccessStory {
   image: string;
   tag: string;
 }
+
+export interface AustraliaGrantCase {
+  id: string;
+  caseLabel: string;
+  country: "Australia";
+  visaCategory: string;
+  subclass: string;
+  stream: string;
+  status: "VISA GRANTED";
+  grantDate: string;
+  image: string;
+  locationCaption: string;
+}
+
+/**
+ * 3 NEW RECENT AUSTRALIA VISITOR VISA (SUBCLASS 600) GRANTS
+ * Added in addition to all existing ANONYMIZED_SUCCESS_STORIES.
+ * Strictly anonymized — ZERO names, DOBs, passport numbers,
+ * application IDs, visa grant numbers, or transaction references.
+ */
+export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
+  {
+    id: "au-600-grant-case-1",
+    caseLabel: "Case 01",
+    country: "Australia",
+    visaCategory: "Visitor Visa",
+    subclass: "Subclass 600",
+    stream: "Tourist Stream",
+    status: "VISA GRANTED",
+    grantDate: "20 December 2026",
+    image: "/images/destinations/australia.jpg",
+    locationCaption: "Sydney Harbour, Australia",
+  },
+  {
+    id: "au-600-grant-case-2",
+    caseLabel: "Case 02",
+    country: "Australia",
+    visaCategory: "Visitor Visa",
+    subclass: "Subclass 600",
+    stream: "Tourist Stream",
+    status: "VISA GRANTED",
+    grantDate: "20 December 2026",
+    image: "/images/lifestyle/australia-coast.jpg",
+    locationCaption: "Australian Coastline",
+  },
+  {
+    id: "au-600-grant-case-3",
+    caseLabel: "Case 03",
+    country: "Australia",
+    visaCategory: "Visitor Visa",
+    subclass: "Subclass 600",
+    stream: "Tourist Stream",
+    status: "VISA GRANTED",
+    grantDate: "23 December 2026",
+    image: "/images/lifestyle/australia-outdoor.jpg",
+    locationCaption: "Great Ocean Road, Victoria",
+  },
+];
 
 export const ANONYMIZED_SUCCESS_STORIES: SuccessStory[] = [
   {

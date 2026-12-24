@@ -93,35 +93,35 @@ export default function AboutPage() {
       </section>
 
       {/* Our Mission & Our Expertise */}
-      <section className="bg-obsidian py-24 text-white sm:py-28">
+      <section className="border-y border-slate-200 bg-[#F8FAFC] py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <Reveal className="rounded-3xl border border-champagne/30 bg-midnight p-9">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-champagne/15 text-champagne-light">
+            <Reveal className="rounded-2xl border border-slate-200 border-t-4 border-t-[#C59D4B] bg-white p-9 shadow-[0_12px_34px_rgba(6,37,81,0.06)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FDF8EC] text-[#C59D4B]">
                 <Target className="h-6 w-6" />
               </div>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-champagne">
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#9A7426]">
                 Our Mission
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-medium text-white sm:text-4xl">
+              <h2 className="mt-2.5 text-3xl font-extrabold text-[#062551]">
                 The Right Advice, Far From False Promises
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/75">
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
                 {ABOUT_CONTENT.mission}
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="rounded-3xl border border-white/15 bg-midnight p-9">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sapphire/50 text-champagne-light">
+            <Reveal delay={0.1} className="rounded-2xl border border-slate-200 border-t-4 border-t-[#062551] bg-white p-9 shadow-[0_12px_34px_rgba(6,37,81,0.06)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0B5ED7]">
                 <Compass className="h-6 w-6" />
               </div>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-champagne">
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#0B5ED7]">
                 Our Expertise
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-medium text-white sm:text-4xl">
+              <h2 className="mt-2.5 text-3xl font-extrabold text-[#062551]">
                 {ABOUT_CONTENT.expertiseTitle}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/75">
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
                 {ABOUT_CONTENT.expertiseBody}
               </p>
             </Reveal>

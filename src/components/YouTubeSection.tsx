@@ -11,7 +11,7 @@ export function YouTubeSection() {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   return (
-    <section className="relative overflow-hidden bg-sand/55 py-24 sm:py-28">
+    <section className="relative overflow-hidden border-t border-slate-200 bg-[#F8FAFC] py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeader

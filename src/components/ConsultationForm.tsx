@@ -444,7 +444,7 @@ export function ConsultationForm({
           type="submit"
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.98 }}
-          className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-obsidian px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-champagne-light shadow-[0_14px_34px_rgba(7,12,24,0.2)] transition-colors hover:bg-sapphire"
+          className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-[#0B5ED7] px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_30px_rgba(11,94,215,0.28)] transition-colors hover:bg-[#0948A8]"
         >
           <Send className="h-4 w-4" />
           Send Enquiry on WhatsApp

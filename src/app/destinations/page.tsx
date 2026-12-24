@@ -135,12 +135,12 @@ export default function DestinationsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Spotlight · Australia Lifestyle"
-            title="City & Coastal Living, Café Culture & Outdoor Freedom"
-            description="Discover the four signature pillars that draw visitors, students, and families to Australia each year."
+            title="City & Coastal Living, Outdoor Freedom & Multicultural Cities"
+            description="Discover the three signature pillars that draw visitors, students, and families to Australia each year."
             align="center"
           />
 
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {AUSTRALIA_LIFESTYLE.map((item) => (
               <article
                 key={item.title}
@@ -152,7 +152,7 @@ export default function DestinationsPage() {
                     alt={item.title}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
                 <div className="p-6">
