@@ -20,73 +20,134 @@ import {
   REAL_AU_GRANT_LETTERS,
   REAL_EVISA_AND_NZ_GRANTS,
   REAL_VISA_STICKERS,
+  type VisaCountry,
 } from "@/data/gallery";
 import { DISCLAIMERS } from "@/data/business";
+import { CountryFlag } from "./CountryFlag";
 import { SectionHeader } from "./MotionPrimitives";
-
-function AustraliaFlag({ className = "h-3.5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 60 30" className={className} role="img" aria-label="Flag of Australia">
-      <rect width="60" height="30" fill="#00247D" />
-      <clipPath id="rv-au-clip">
-        <rect width="30" height="15" />
-      </clipPath>
-      <g clipPath="url(#rv-au-clip)">
-        <path d="M0,0 L30,15 M30,0 L0,15" stroke="#FFFFFF" strokeWidth="3" />
-        <path d="M0,0 L30,15 M30,0 L0,15" stroke="#CF142B" strokeWidth="1.5" />
-        <path d="M15,0 V15 M0,7.5 H30" stroke="#FFFFFF" strokeWidth="5" />
-        <path d="M15,0 V15 M0,7.5 H30" stroke="#CF142B" strokeWidth="3" />
-      </g>
-      <polygon
-        fill="#FFFFFF"
-        points="15,18.2 15.9,20.7 18.4,19.8 17.1,22 19.3,23.5 16.7,23.7 16.8,26.3 15,24.4 13.2,26.3 13.3,23.7 10.7,23.5 12.9,22 11.6,19.8 14.1,20.7"
-      />
-      <circle cx="45" cy="5.5" r="1.4" fill="#FFFFFF" />
-      <circle cx="52" cy="11.5" r="1.4" fill="#FFFFFF" />
-      <circle cx="45" cy="24.5" r="1.5" fill="#FFFFFF" />
-      <circle cx="38" cy="13" r="1.35" fill="#FFFFFF" />
-      <circle cx="48" cy="16.5" r="0.9" fill="#FFFFFF" />
-    </svg>
-  );
-}
 
 interface LightboxSlide {
   src: string;
+  country: VisaCountry;
+  visaTitle: string;
+  visaSubtitle: string;
+  dateLabel: string;
+  dateValue: string;
   title: string;
   category: string;
 }
 
-const FEATURED_STICKERS = REAL_VISA_STICKERS.slice(0, 3);
+const FEATURED_STICKERS: LightboxSlide[] = REAL_VISA_STICKERS.slice(0, 3).map((p) => ({
+  src: p.src,
+  country: p.country,
+  visaTitle: p.visaTitle,
+  visaSubtitle: p.visaSubtitle,
+  dateLabel: p.dateLabel,
+  dateValue: p.dateValue,
+  title: p.title,
+  category: p.category,
+}));
+
 const THUMBNAIL_ITEMS: LightboxSlide[] = [
-  ...REAL_EVISA_AND_NZ_GRANTS.map((p) => ({
-    src: p.src,
-    title: p.title,
-    category: p.category,
-  })),
-  ...REAL_VISA_STICKERS.slice(3).map((p) => ({
-    src: p.src,
-    title: p.title,
-    category: p.category,
-  })),
-  ...REAL_AU_GRANT_LETTERS.map((p) => ({
-    src: p.src,
-    title: p.title,
-    category: p.category,
-  })),
-];
+  ...REAL_EVISA_AND_NZ_GRANTS,
+  ...REAL_VISA_STICKERS.slice(3),
+  ...REAL_AU_GRANT_LETTERS,
+].map((p) => ({
+  src: p.src,
+  country: p.country,
+  visaTitle: p.visaTitle,
+  visaSubtitle: p.visaSubtitle,
+  dateLabel: p.dateLabel,
+  dateValue: p.dateValue,
+  title: p.title,
+  category: p.category,
+}));
+
 const ALL_PREVIEW_SLIDES: LightboxSlide[] = [
-  ...FEATURED_STICKERS.map((p) => ({
-    src: p.src,
-    title: p.title,
-    category: p.category,
-  })),
+  ...FEATURED_STICKERS,
   ...THUMBNAIL_ITEMS,
   ...RECENT_AUSTRALIA_GRANTS.map((g) => ({
     src: g.documentImage,
+    country: "Australia" as const,
+    visaTitle: g.applicantName,
+    visaSubtitle: `${g.visaCategory} (${g.subclass}) · ${g.stream}`,
+    dateLabel: "Grant Date",
+    dateValue: g.grantDate,
     title: `${g.applicantName} — Australia ${g.visaCategory} (${g.subclass})`,
     category: `Granted ${g.grantDate} · ${g.stream}`,
   })),
 ];
+
+function VisaGrantCard({
+  item,
+  aspectClass,
+  sizes,
+  compact = false,
+  onClick,
+}: {
+  item: LightboxSlide;
+  aspectClass: string;
+  sizes: string;
+  compact?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Enlarge ${item.country} ${item.visaTitle}`}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 border-t-4 border-t-[#C59D4B] bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0B5ED7] hover:shadow-lg"
+    >
+      <div className={`relative ${aspectClass} w-full overflow-hidden border-b border-slate-100 bg-slate-50`}>
+        <Image
+          src={item.src}
+          alt={item.title}
+          fill
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          sizes={sizes}
+        />
+        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#062551] shadow-sm ring-1 ring-slate-200/70">
+          <CountryFlag country={item.country} className="h-3.5 w-5 shrink-0 rounded-[2px]" />
+          {item.country}
+        </span>
+        <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+          <CheckCircle2 className="h-3 w-3 shrink-0" />
+          VISA GRANTED
+        </span>
+      </div>
+
+      <div className={compact ? "flex flex-1 flex-col p-3.5" : "flex flex-1 flex-col p-4"}>
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h3
+              className={`truncate font-extrabold text-[#062551] group-hover:text-[#0B5ED7] ${
+                compact ? "text-sm" : "text-base"
+              }`}
+            >
+              {item.visaTitle}
+            </h3>
+            <p className="mt-0.5 truncate text-xs font-semibold text-[#0B5ED7]">
+              {item.visaSubtitle}
+            </p>
+          </div>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0B5ED7] transition-colors group-hover:bg-[#0B5ED7] group-hover:text-white">
+            <Expand className="h-3.5 w-3.5" />
+          </span>
+        </div>
+
+        <div className="mt-auto pt-3">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold">
+              <CalendarCheck2 className="h-3.5 w-3.5 text-emerald-600" />
+              {item.dateLabel}
+            </span>
+            <span className="truncate font-bold">{item.dateValue}</span>
+          </div>
+        </div>
+      </div>
+    </button>
+  );
+}
 
 export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean }) {
   const thumbTrackRef = useRef<HTMLDivElement>(null);
@@ -108,7 +169,7 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
   const scrollThumbs = (dir: -1 | 1) => {
     const el = thumbTrackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.72), behavior: "smooth" });
+    el.scrollBy({ left: dir * Math.max(290, el.clientWidth * 0.72), behavior: "smooth" });
   };
 
   return (
@@ -122,43 +183,43 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
           align="center"
           eyebrow="Recent Visa · Stamped Visas, eVisas & Approval Letters"
           title="Recent Visa"
-          description="Authentic, privacy-redacted visa photographs and grant letters from The King Visa Way. Click any photo to enlarge."
+          description="Authentic, privacy-redacted visa photographs and grant letters from The King Visa Way. Click any card to enlarge."
         />
 
-        {/* Light-Blue Gallery Container matching Easy Visa reference structure */}
+        {/* Light-Blue Gallery Container */}
         <div className="mt-12 rounded-3xl border border-slate-200 bg-[#F2F6FC] p-5 sm:p-8">
-          {/* ROW 1 — 3 LARGE REAL PASSPORT VISA PHOTOGRAPH CARDS */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {/* ROW 1 — 3 LARGE FEATURED VISA GRANT CARDS */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#062551]">
+              Featured Stamped Visas · Europe &amp; Schengen
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+              <Lock className="h-3 w-3 text-[#C59D4B]" />
+              Names, passport numbers, MRZ &amp; QR codes redacted
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {FEATURED_STICKERS.map((sticker, idx) => (
-              <motion.button
-                key={sticker.id}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
+              <motion.div
+                key={sticker.src}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative overflow-hidden rounded-2xl border-2 border-white bg-white text-left shadow-[0_14px_34px_rgba(6,37,81,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0B5ED7] hover:shadow-[0_22px_50px_rgba(6,37,81,0.18)]"
-                aria-label={`Enlarge ${sticker.title}`}
               >
-                <div className="relative aspect-[15/10] w-full overflow-hidden bg-slate-100">
-                  <Image
-                    src={sticker.src}
-                    alt={sticker.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#062551]/75 text-white opacity-90 shadow backdrop-blur-sm transition-colors group-hover:bg-[#0B5ED7]">
-                    <Expand className="h-4 w-4" />
-                  </span>
-                </div>
-              </motion.button>
+                <VisaGrantCard
+                  item={sticker}
+                  aspectClass="aspect-[15/10]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  onClick={() => setLightboxIdx(idx)}
+                />
+              </motion.div>
             ))}
           </div>
 
-          {/* ROW 2 — HORIZONTAL CAROUSEL OF ALL REMAINING REAL VISA & GRANT LETTER THUMBNAILS */}
-          <div className="mt-8 border-t border-slate-200/80 pt-7">
+          {/* ROW 2 — HORIZONTAL CAROUSEL OF ALL REMAINING VISA & APPROVAL CARDS */}
+          <div className="mt-9 border-t border-slate-200/80 pt-7">
             <div className="mb-4 flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#062551]">
                 More Stamped Visas, eVisas &amp; Approval Letters ({THUMBNAIL_ITEMS.length})
@@ -167,7 +228,7 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
                 <button
                   type="button"
                   onClick={() => scrollThumbs(-1)}
-                  aria-label="Scroll visa thumbnails left"
+                  aria-label="Scroll visa cards left"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#062551] transition-colors hover:border-[#0B5ED7] hover:bg-[#EFF6FF] hover:text-[#0B5ED7]"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -175,7 +236,7 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
                 <button
                   type="button"
                   onClick={() => scrollThumbs(1)}
-                  aria-label="Scroll visa thumbnails right"
+                  aria-label="Scroll visa cards right"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#062551] transition-colors hover:border-[#0B5ED7] hover:bg-[#EFF6FF] hover:text-[#0B5ED7]"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -185,35 +246,27 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
 
             <div
               ref={thumbTrackRef}
-              className="snap-track gap-3.5 pb-2"
+              className="snap-track gap-4 pb-2"
               tabIndex={0}
               role="group"
-              aria-label="Visa document thumbnails carousel"
+              aria-label="Visa document cards carousel"
             >
               {THUMBNAIL_ITEMS.map((item, idx) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  onClick={() => setLightboxIdx(FEATURED_STICKERS.length + idx)}
-                  aria-label={`Enlarge ${item.title}`}
-                  className="group relative flex w-[165px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0B5ED7] hover:shadow-md sm:w-[190px]"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={item.src}
-                      alt={item.title}
-                      fill
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      sizes="190px"
-                    />
-                  </div>
-                </button>
+                <div key={item.src} className="w-[265px] shrink-0 snap-start sm:w-[285px]">
+                  <VisaGrantCard
+                    item={item}
+                    aspectClass="aspect-[4/5]"
+                    sizes="285px"
+                    compact
+                    onClick={() => setLightboxIdx(FEATURED_STICKERS.length + idx)}
+                  />
+                </div>
               ))}
             </div>
           </div>
 
-          {/* 3 NEW DECEMBER 2026 AUSTRALIA SUBCLASS 600 GRANT HIGHLIGHTS */}
-          <div className="mt-8 border-t border-slate-200/80 pt-7">
+          {/* ROW 3 — 3 NEW DECEMBER 2026 AUSTRALIA SUBCLASS 600 GRANTS */}
+          <div className="mt-9 border-t border-slate-200/80 pt-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#062551]">
                 December 2026 · Australia Visitor Visa (Subclass 600) Grants
@@ -226,55 +279,24 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {RECENT_AUSTRALIA_GRANTS.map((grant, gIdx) => (
-                <button
+                <VisaGrantCard
                   key={grant.id}
-                  type="button"
+                  item={{
+                    src: grant.documentImage,
+                    country: "Australia",
+                    visaTitle: grant.applicantName,
+                    visaSubtitle: `${grant.visaCategory} (${grant.subclass}) · ${grant.stream}`,
+                    dateLabel: "Grant Date",
+                    dateValue: grant.grantDate,
+                    title: `${grant.applicantName} — Australia ${grant.visaCategory} (${grant.subclass})`,
+                    category: `Granted ${grant.grantDate} · ${grant.stream}`,
+                  }}
+                  aspectClass="aspect-[3/4]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   onClick={() =>
                     setLightboxIdx(FEATURED_STICKERS.length + THUMBNAIL_ITEMS.length + gIdx)
                   }
-                  aria-label={`Enlarge Australia Subclass 600 grant letter for ${grant.applicantName}`}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 border-t-4 border-t-[#C59D4B] bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0B5ED7] hover:shadow-lg"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
-                    <Image
-                      src={grant.documentImage}
-                      alt={`${grant.applicantName} — Australia Visitor Visa Subclass 600 Granted ${grant.grantDate}`}
-                      fill
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#062551] shadow-sm">
-                      <AustraliaFlag className="h-3.5 w-5 rounded-[2px]" />
-                      {grant.country}
-                    </span>
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">
-                      <CheckCircle2 className="h-3 w-3" />
-                      {grant.status}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-base font-extrabold text-[#062551] group-hover:text-[#0B5ED7]">
-                          {grant.applicantName}
-                        </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#0B5ED7]">
-                          {grant.visaCategory} ({grant.subclass}) · {grant.stream}
-                        </p>
-                      </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0B5ED7] group-hover:bg-[#0B5ED7] group-hover:text-white">
-                        <Expand className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
-                      <span className="inline-flex items-center gap-1.5 font-semibold">
-                        <CalendarCheck2 className="h-3.5 w-3.5 text-emerald-600" />
-                        Grant Date
-                      </span>
-                      <span className="font-bold">{grant.grantDate}</span>
-                    </div>
-                  </div>
-                </button>
+                />
               ))}
             </div>
           </div>
@@ -334,14 +356,20 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
               className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-extrabold text-[#062551]">
-                    {ALL_PREVIEW_SLIDES[lightboxIdx].title}
-                  </p>
-                  <p className="text-[11px] font-medium text-[#0B5ED7]">
-                    {ALL_PREVIEW_SLIDES[lightboxIdx].category} · {lightboxIdx + 1} /{" "}
-                    {ALL_PREVIEW_SLIDES.length}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <CountryFlag
+                    country={ALL_PREVIEW_SLIDES[lightboxIdx].country}
+                    className="h-5 w-7 shrink-0 rounded-[3px] shadow-sm ring-1 ring-slate-200"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-extrabold text-[#062551]">
+                      {ALL_PREVIEW_SLIDES[lightboxIdx].title}
+                    </p>
+                    <p className="truncate text-[11px] font-medium text-[#0B5ED7]">
+                      {ALL_PREVIEW_SLIDES[lightboxIdx].category} · {lightboxIdx + 1} /{" "}
+                      {ALL_PREVIEW_SLIDES.length}
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
