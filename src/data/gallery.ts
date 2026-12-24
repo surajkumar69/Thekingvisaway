@@ -16,6 +16,8 @@ export interface RealGalleryPhoto {
 
 export const REAL_VISA_STICKERS: RealGalleryPhoto[] = [
   { id: "sticker-13", src: "/images/gallery/stickers/visa-sticker-13.jpg", title: "Serbia National Visa (Type D) — Approved", category: "Multi-Entry Work Visa · 180 Days", type: "sticker" },
+  { id: "sticker-16", src: "/images/gallery/stickers/visa-sticker-16.jpg", title: "France Schengen Visa — Approved", category: "Multi-Entry Tourist Visa · Jul 2026", type: "sticker" },
+  { id: "sticker-15", src: "/images/gallery/stickers/visa-sticker-15.jpg", title: "Spain Schengen Visa — Approved", category: "Short-Stay Visa · Jul 2026", type: "sticker" },
   { id: "sticker-14", src: "/images/gallery/stickers/visa-sticker-14.jpg", title: "France Schengen Visa — Approved", category: "Multi-Entry Tourist Visa", type: "sticker" },
   { id: "sticker-12", src: "/images/gallery/stickers/visa-sticker-12.jpg", title: "France Schengen Visa — Approved", category: "Multi-Entry Tourist Visa", type: "sticker" },
   { id: "sticker-11", src: "/images/gallery/stickers/visa-sticker-11.jpg", title: "France Schengen Visa — Approved", category: "Multi-Entry Tourist Visa", type: "sticker" },
@@ -32,7 +34,8 @@ export const REAL_VISA_STICKERS: RealGalleryPhoto[] = [
 ];
 
 export const REAL_EVISA_AND_NZ_GRANTS: RealGalleryPhoto[] = [
-  { id: "nz-visa-01", src: "/images/gallery/grants/nz-visa-01.jpg", title: "New Zealand Visitor Visa (General) — Approved", category: "Multiple-Entry Visitor Visa · Dec 2026", type: "grant" },
+  { id: "nz-visa-02", src: "/images/gallery/grants/nz-visa-02.jpg", title: "New Zealand Visitor Visa (General) — Approved", category: "Multiple-Entry Visitor Visa · 17 Dec 2026", type: "grant" },
+  { id: "nz-visa-01", src: "/images/gallery/grants/nz-visa-01.jpg", title: "New Zealand Visitor Visa (General) — Approved", category: "Multiple-Entry Visitor Visa · 08 Dec 2026", type: "grant" },
   { id: "uk-evisa-01", src: "/images/gallery/grants/uk-evisa-01.jpg", title: "UK eVisa — Visitor (British-Irish Visa Scheme)", category: "Multiple-Entry Visitor eVisa", type: "grant" },
   { id: "uk-evisa-02", src: "/images/gallery/grants/uk-evisa-02.jpg", title: "UK eVisa — Student Visa", category: "Approved · Valid to 2029", type: "grant" },
 ];
