@@ -6,7 +6,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { StaticChatbot } from "@/components/StaticChatbot";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -109,7 +109,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <WhatsAppFab />
+          <StaticChatbot />
         </SmoothScrollProvider>
       </body>
     </html>

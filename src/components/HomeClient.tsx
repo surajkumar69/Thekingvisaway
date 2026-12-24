@@ -68,16 +68,16 @@ export function HomeClient() {
 
   const heroImages = [
     {
+      src: "/images/hero/hero-traveler.jpg",
+      alt: "Smiling young woman traveler holding a navy passport and boarding pass at a sunlit international airport",
+    },
+    {
       src: "/images/hero/hero-passport.jpg",
       alt: "Traveler holding navy passport and visa travel documents at a bright international airport",
     },
     {
       src: "/images/hero/hero-skyline.jpg",
       alt: "Sydney Harbour skyline at blue hour with glowing city lights",
-    },
-    {
-      src: "/images/hero/hero-aviation.jpg",
-      alt: "International airport glass terminal overlooking commercial aircraft",
     },
   ];
 
@@ -142,7 +142,9 @@ export function HomeClient() {
                 fill
                 priority={i === 0}
                 fetchPriority={i === 0 ? "high" : "low"}
-                className="hero-kenburns object-cover object-center"
+                className={`hero-kenburns object-cover ${
+                  i === 0 ? "object-[72%_18%] md:object-[65%_22%]" : "object-center"
+                }`}
                 sizes="100vw"
               />
             </div>
