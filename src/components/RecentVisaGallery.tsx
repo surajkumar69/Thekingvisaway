@@ -140,21 +140,8 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#062551]/80 text-white opacity-90 shadow backdrop-blur-sm transition-colors group-hover:bg-[#0B5ED7]">
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#062551]/75 text-white opacity-90 shadow backdrop-blur-sm transition-colors group-hover:bg-[#0B5ED7]">
                     <Expand className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-white px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold text-[#062551]">
-                      {sticker.title}
-                    </p>
-                    <p className="truncate text-[11px] font-medium text-slate-500">
-                      {sticker.category}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                    Approved
                   </span>
                 </div>
               </motion.button>
@@ -210,11 +197,6 @@ export function RecentVisaGallery({ showSeeAll = true }: { showSeeAll?: boolean 
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       sizes="190px"
                     />
-                  </div>
-                  <div className="p-2.5">
-                    <p className="truncate text-[11px] font-bold text-[#062551] group-hover:text-[#0B5ED7]">
-                      {item.title}
-                    </p>
                   </div>
                 </button>
               ))}

@@ -92,7 +92,7 @@ export function LatestPprSection({ showSeeAll = true }: { showSeeAll?: boolean }
               aria-label={`Enlarge ${doc.title}`}
               className="group flex w-[265px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-[0_12px_30px_rgba(6,37,81,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0B5ED7] hover:shadow-[0_20px_46px_rgba(6,37,81,0.14)] sm:w-[290px] lg:w-[calc(25%-15px)]"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-50">
                 <Image
                   src={doc.src}
                   alt={doc.title}
@@ -100,21 +100,8 @@ export function LatestPprSection({ showSeeAll = true }: { showSeeAll?: boolean }
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                   sizes="(max-width: 640px) 265px, (max-width: 1024px) 290px, 25vw"
                 />
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#062551]/80 text-white shadow backdrop-blur-sm transition-colors group-hover:bg-[#0B5ED7]">
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#062551]/75 text-white shadow backdrop-blur-sm transition-colors group-hover:bg-[#0B5ED7]">
                   <Expand className="h-3.5 w-3.5" />
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2 px-4 py-3">
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-[#062551] group-hover:text-[#0B5ED7]">
-                    {doc.title}
-                  </p>
-                  <p className="truncate text-[10.5px] font-medium text-slate-500">
-                    {doc.category}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded bg-[#EFF6FF] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#0B5ED7]">
-                  PPR
                 </span>
               </div>
             </motion.button>
