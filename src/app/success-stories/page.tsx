@@ -4,7 +4,8 @@ import { CheckCircle2, Globe2, ShieldAlert } from "lucide-react";
 import { ANONYMIZED_SUCCESS_STORIES, MONTHLY_VISA_STATS } from "@/data/content";
 import { DISCLAIMERS } from "@/data/business";
 import { PageHero } from "@/components/PageHero";
-import { RecentAustraliaGrants } from "@/components/RecentAustraliaGrants";
+import { RecentVisaGallery } from "@/components/RecentVisaGallery";
+import { LatestPprSection } from "@/components/LatestPprSection";
 import { YouTubeSection } from "@/components/YouTubeSection";
 import { SectionHeader } from "@/components/MotionPrimitives";
 
@@ -65,11 +66,14 @@ export default function SuccessStoriesPage() {
         </div>
       </section>
 
-      {/* 3 New Recent Australia Visitor Visa (Subclass 600) Grants */}
-      <RecentAustraliaGrants showViewMore={false} theme="light" />
+      {/* Separate Section 1: Recent Visa (3 Named AU Subclass 600 Grants + All Existing Highlights) */}
+      <RecentVisaGallery showSeeAll={false} />
 
-      {/* Anonymized Gallery (All Existing Cases Preserved) */}
-      <section className="bg-sand/55 py-24 sm:py-28">
+      {/* Separate Section 2: Latest PPR (Strictly Passport Requests Only) */}
+      <LatestPprSection showSeeAll={false} />
+
+      {/* Full Existing Anonymized Success Highlights Grid */}
+      <section className="bg-white py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Privacy-First Presentation"

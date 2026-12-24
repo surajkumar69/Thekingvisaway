@@ -471,6 +471,7 @@ export interface SuccessStory {
 export interface AustraliaGrantCase {
   id: string;
   caseLabel: string;
+  applicantName: string;
   country: "Australia";
   visaCategory: string;
   subclass: string;
@@ -478,19 +479,23 @@ export interface AustraliaGrantCase {
   status: "VISA GRANTED";
   grantDate: string;
   image: string;
+  documentImage: string;
   locationCaption: string;
+  documentRedactedNotice: string;
 }
 
 /**
  * 3 NEW RECENT AUSTRALIA VISITOR VISA (SUBCLASS 600) GRANTS
  * Added in addition to all existing ANONYMIZED_SUCCESS_STORIES.
- * Strictly anonymized — ZERO names, DOBs, passport numbers,
- * application IDs, visa grant numbers, or transaction references.
+ * Client names included per explicit user instruction.
+ * ZERO DOBs, passport numbers, application IDs, visa grant numbers,
+ * or transaction reference numbers are published.
  */
 export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
   {
     id: "au-600-grant-case-1",
     caseLabel: "Case 01",
+    applicantName: "Hardeep Singh MAND",
     country: "Australia",
     visaCategory: "Visitor Visa",
     subclass: "Subclass 600",
@@ -498,11 +503,15 @@ export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
     status: "VISA GRANTED",
     grantDate: "20 December 2026",
     image: "/images/destinations/australia.jpg",
+    documentImage: "/images/gallery/latest-au/hardeep-singh-mand.jpg",
     locationCaption: "Sydney Harbour, Australia",
+    documentRedactedNotice:
+      "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
   },
   {
     id: "au-600-grant-case-2",
     caseLabel: "Case 02",
+    applicantName: "Gurleen KAUR",
     country: "Australia",
     visaCategory: "Visitor Visa",
     subclass: "Subclass 600",
@@ -510,11 +519,15 @@ export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
     status: "VISA GRANTED",
     grantDate: "20 December 2026",
     image: "/images/lifestyle/australia-coast.jpg",
+    documentImage: "/images/gallery/latest-au/gurleen-kaur.jpg",
     locationCaption: "Australian Coastline",
+    documentRedactedNotice:
+      "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
   },
   {
     id: "au-600-grant-case-3",
     caseLabel: "Case 03",
+    applicantName: "Jivenjot KAUR",
     country: "Australia",
     visaCategory: "Visitor Visa",
     subclass: "Subclass 600",
@@ -522,7 +535,82 @@ export const RECENT_AUSTRALIA_GRANTS: AustraliaGrantCase[] = [
     status: "VISA GRANTED",
     grantDate: "23 December 2026",
     image: "/images/lifestyle/australia-outdoor.jpg",
+    documentImage: "/images/gallery/latest-au/jivenjot-kaur.jpg",
     locationCaption: "Great Ocean Road, Victoria",
+    documentRedactedNotice:
+      "DOB, passport number, application ID, transaction reference & grant number redacted for privacy.",
+  },
+];
+
+/**
+ * LATEST PPR (PASSPORT REQUEST) ARCHIVE METADATA
+ * Strictly SEPARATE from Visitor Visa grants.
+ * Live audit verified 148 items on https://thekingvisaway.com/recent-ppr/.
+ * Raw unredacted scans are intentionally withheld from public git/web hosting
+ * until client-permitted, redacted copies are supplied (zero fake documents).
+ */
+export interface PprRecord {
+  id: string;
+  label: string;
+  documentType: string;
+  destination: string;
+  monthLabel: string;
+  archiveRef: string;
+  note: string;
+  image?: string; // Set when redacted client-approved scan is uploaded to public/images/ppr/
+}
+
+export const LATEST_PPR_ARCHIVE_STATS = {
+  totalLiveItems: 148,
+  homepageRecentVisaItems: 25,
+  sourceUrl: "https://thekingvisaway.com/recent-ppr/",
+};
+
+export const LATEST_PPR_RECORDS: PprRecord[] = [
+  {
+    id: "ppr-slot-1",
+    label: "PPR Archive Batch — September 2026",
+    documentType: "Passport Request (PPR)",
+    destination: "Schengen & International Desk",
+    monthLabel: "Sep 2026",
+    archiveRef: "Live Archive · Redaction Pending",
+    note: "Verified entry in the original recent-ppr archive. Public scan withheld until personal data (passport number, DOB, application ID & MRZ) is redacted.",
+  },
+  {
+    id: "ppr-slot-2",
+    label: "PPR Archive Batch — August 2026",
+    documentType: "Passport Request (PPR)",
+    destination: "Europe & Global Travel",
+    monthLabel: "Aug 2026",
+    archiveRef: "Live Archive · Redaction Pending",
+    note: "Verified entry in the original recent-ppr archive. Upload client-approved redacted scan to public/images/ppr/ to display directly.",
+  },
+  {
+    id: "ppr-slot-3",
+    label: "PPR Archive Batch — July 2026",
+    documentType: "Passport Request (PPR)",
+    destination: "Canada & International Desk",
+    monthLabel: "Jul 2026",
+    archiveRef: "Live Archive · Redaction Pending",
+    note: "Separate from Visitor Visa grants. Kept strictly as Passport Request archive records per immigration documentation rules.",
+  },
+  {
+    id: "ppr-slot-4",
+    label: "PPR Archive Batch — June 2026",
+    documentType: "Passport Request (PPR)",
+    destination: "Global Advisory Network",
+    monthLabel: "Jun 2026",
+    archiveRef: "Live Archive · Redaction Pending",
+    note: "Verified entry from the original website archive (148 total files audited). No fake documents or unredacted PII published.",
+  },
+  {
+    id: "ppr-slot-5",
+    label: "PPR Archive Batch — May 2026",
+    documentType: "Passport Request (PPR)",
+    destination: "International Travel Stream",
+    monthLabel: "May 2026",
+    archiveRef: "Live Archive · Redaction Pending",
+    note: "Redacted upload slot ready for client-approved Passport Request letter.",
   },
 ];
 

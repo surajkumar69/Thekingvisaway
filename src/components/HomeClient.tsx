@@ -32,8 +32,8 @@ import { DISCLAIMERS, OFFICES } from "@/data/business";
 import { AnimatedCounter, Reveal, SectionHeader, TiltCard } from "./MotionPrimitives";
 import { VisaStatsTicker } from "./VisaStatsTicker";
 import { PartnerLogosCarousel } from "./PartnerLogosCarousel";
-import { SuccessGalleryCarousel } from "./SuccessGalleryCarousel";
-import { RecentAustraliaGrants } from "./RecentAustraliaGrants";
+import { RecentVisaGallery } from "./RecentVisaGallery";
+import { LatestPprSection } from "./LatestPprSection";
 import { TestimonialsCarousel } from "./TestimonialsCarousel";
 import { YouTubeSection } from "./YouTubeSection";
 import { ConsultationForm } from "./ConsultationForm";
@@ -607,10 +607,14 @@ export function HomeClient() {
       </section>
 
       {/* ============================================================
-          8. RECENT AUSTRALIA VISITOR VISA GRANTS + ANONYMIZED GALLERY
+          8. RECENT VISA GALLERY (3 Large Cards + Thumbnail Carousel)
       ============================================================ */}
-      <RecentAustraliaGrants showViewMore={true} theme="light" />
-      <SuccessGalleryCarousel />
+      <RecentVisaGallery showSeeAll={true} />
+
+      {/* ============================================================
+          9. LATEST PPR GALLERY (Separate Passport Request Section)
+      ============================================================ */}
+      <LatestPprSection showSeeAll={true} />
 
       {/* ============================================================
           9. PARTNER & ACCREDITATION LOGOS
