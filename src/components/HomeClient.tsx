@@ -38,6 +38,7 @@ import { RecentAustraliaGrants } from "./RecentAustraliaGrants";
 import { TestimonialsCarousel } from "./TestimonialsCarousel";
 import { YouTubeSection } from "./YouTubeSection";
 import { ConsultationForm } from "./ConsultationForm";
+import { InstagramExpertiseReel } from "./InstagramExpertiseReel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -273,33 +274,14 @@ export function HomeClient() {
       <VisaStatsTicker />
 
       {/* ============================================================
-          3. ABOUT US & OUR EXPERTISE
+          3. ABOUT US & OUR EXPERTISE (WITH REAL INSTAGRAM REEL)
       ============================================================ */}
       <section className="relative bg-white py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            {/* Editorial Visual */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {/* Authentic 9:16 Vertical Instagram Reel */}
             <Reveal className="lg:col-span-5">
-              <div className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-[0_28px_70px_rgba(7,12,24,0.16)]">
-                  <Image
-                    src="/images/lifestyle/consultancy-office.jpg"
-                    alt="The King Visa Way advisory office environment"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent" />
-                </div>
-
-                {/* Floating Stat Emblem */}
-                <div className="absolute -bottom-6 -right-4 rounded-2xl border border-champagne/40 bg-obsidian p-5 text-white shadow-2xl sm:-right-8">
-                  <p className="font-serif text-4xl font-semibold text-champagne-light">8+</p>
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">
-                    Years of Experience
-                  </p>
-                </div>
-              </div>
+              <InstagramExpertiseReel />
             </Reveal>
 
             {/* Copy */}
@@ -310,14 +292,14 @@ export function HomeClient() {
                 description={ABOUT_CONTENT.introShort}
               />
 
-              <Reveal delay={0.12} className="mt-7 rounded-2xl border border-champagne/30 bg-white p-6 shadow-sm">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-dark">
+              <Reveal delay={0.12} className="mt-7 rounded-2xl border border-slate-200 border-l-4 border-l-[#0B5ED7] bg-[#F8FAFC] p-6 shadow-sm">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B5ED7]">
                   Our Expertise · {ABOUT_CONTENT.expertiseTagline}
                 </p>
-                <h3 className="mt-2 font-serif text-2xl font-medium text-obsidian sm:text-3xl">
+                <h3 className="mt-2 text-2xl font-extrabold text-[#062551] sm:text-3xl">
                   {ABOUT_CONTENT.expertiseTitle}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-muted sm:text-[15px]">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                   {ABOUT_CONTENT.expertiseBody}
                 </p>
               </Reveal>
