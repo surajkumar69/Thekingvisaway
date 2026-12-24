@@ -6,12 +6,12 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  MessageCircle,
   MessageSquare,
   RotateCcw,
   Send,
   X,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SITE_META, buildWhatsAppUrl } from "@/data/business";
 import {
   CHAT_NODES,
@@ -255,7 +255,7 @@ export function StaticChatbot() {
                           }`}
                         >
                           {opt.variant === "whatsapp" && (
-                            <MessageCircle className="h-3 w-3 shrink-0" />
+                            <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                           )}
                           <span>{opt.label}</span>
                           {opt.action === "route" && (
@@ -299,7 +299,7 @@ export function StaticChatbot() {
                 rel="noopener noreferrer"
                 className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3.5 py-2 text-[11.5px] font-bold text-white transition-colors hover:bg-[#1EB958]"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 <span>Need Personal Assistance? Chat on WhatsApp</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -321,7 +321,7 @@ export function StaticChatbot() {
             title="WhatsApp Us"
             className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.4)] transition-colors hover:bg-[#1EB958]"
           >
-            <MessageCircle className="h-5 w-5 fill-white/15" />
+            <WhatsAppIcon className="h-6 w-6" />
           </motion.a>
         )}
 

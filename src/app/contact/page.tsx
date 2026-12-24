@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Building2, Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Building2, Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { OFFICES, SITE_META, buildWhatsAppUrl } from "@/data/business";
 import { PageHero } from "@/components/PageHero";
 import { ConsultationForm } from "@/components/ConsultationForm";
@@ -132,7 +133,7 @@ export default function ContactPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1EB958]"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <WhatsAppIcon className="h-4 w-4" />
                         WhatsApp
                       </a>
                       <a

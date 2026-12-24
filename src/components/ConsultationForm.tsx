@@ -7,9 +7,9 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Mail,
-  MessageCircle,
   Send,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { OFFICES, buildWhatsAppUrl, type OfficeLocation } from "@/data/business";
 import { DESTINATIONS, ALL_SERVICE_CATEGORIES } from "@/data/content";
 
@@ -422,7 +422,7 @@ export function ConsultationForm({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 font-semibold text-white hover:bg-[#1FB858]"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <WhatsAppIcon className="h-3.5 w-3.5" />
                 Open WhatsApp Chat
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>

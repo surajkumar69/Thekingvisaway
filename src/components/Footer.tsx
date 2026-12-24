@@ -9,10 +9,10 @@ import {
   Instagram,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Youtube,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { DISCLAIMERS, OFFICES, SITE_META, buildWhatsAppUrl } from "@/data/business";
 
 export function Footer() {
@@ -56,7 +56,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-md transition-colors hover:bg-[#1EB958]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4" />
               WhatsApp Us
             </a>
           </div>
@@ -122,7 +122,7 @@ export function Footer() {
                 aria-label="WhatsApp The King Visa Way"
                 className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-400/40 bg-emerald-500/20 text-emerald-300 transition-all hover:bg-[#25D366] hover:text-white"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
@@ -201,7 +201,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>WhatsApp: {office.phoneDisplay}</span>
                   </a>
                 </div>

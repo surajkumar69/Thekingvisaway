@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
   Clock,
@@ -22,13 +22,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"destinations" | "services" | null>(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -312,13 +305,6 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-
-        {/* Crisp Royal Blue + Subtle Gold Scroll Progress Line */}
-        <motion.div
-          style={{ scaleX }}
-          className="h-[3px] origin-left bg-gradient-to-r from-[#062551] via-[#C59D4B] to-[#0B5ED7]"
-          aria-hidden="true"
-        />
       </header>
 
       {/* Mobile Fullscreen Clean White Drawer */}
