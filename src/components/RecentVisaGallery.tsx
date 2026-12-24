@@ -52,16 +52,18 @@ const THUMBNAIL_ITEMS: LightboxSlide[] = [
   ...REAL_EVISA_AND_NZ_GRANTS,
   ...REAL_VISA_STICKERS.slice(3),
   ...REAL_AU_GRANT_LETTERS,
-].map((p) => ({
-  src: p.src,
-  country: p.country,
-  visaTitle: p.visaTitle,
-  visaSubtitle: p.visaSubtitle,
-  dateLabel: p.dateLabel,
-  dateValue: p.dateValue,
-  title: p.title,
-  category: p.category,
-}));
+]
+  .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
+  .map((p) => ({
+    src: p.src,
+    country: p.country,
+    visaTitle: p.visaTitle,
+    visaSubtitle: p.visaSubtitle,
+    dateLabel: p.dateLabel,
+    dateValue: p.dateValue,
+    title: p.title,
+    category: p.category,
+  }));
 
 const ALL_PREVIEW_SLIDES: LightboxSlide[] = [
   ...FEATURED_STICKERS,
