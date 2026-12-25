@@ -38,7 +38,7 @@ export const SITE_META = {
   instagramReelUrl: "https://www.instagram.com/reel/DbkOw5pzQxu/",
   youtubeChannelUrl: "https://www.youtube.com/@ThekingVisaway",
   logoPath: "/images/brand/logo.png",
-  copyright: "© 2018–2026 The King Visa Way. All Rights Reserved.",
+  copyright: "© 2018 The King Visa Way. All Rights Reserved.",
   originalCredit: "Originally Designed by ASWEBWORKS LLP",
 } as const;
 
